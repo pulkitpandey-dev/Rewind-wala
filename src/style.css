@@ -52,3 +52,8 @@ article small{font-size:10px}
 article button{padding:0}
 }
 @media(prefers-reduced-motion:reduce){.scene:after{animation:none}}
+.header-actions{display:flex;align-items:center;gap:18px}
+.live-count{display:flex;align-items:center;gap:8px;font:500 11px 'IBM Plex Mono',monospace;white-space:nowrap;color:#ffebc6;text-shadow:0 1px 3px #001}
+.live-count span{width:8px;height:8px;border-radius:50%;background:#9ee4a6;box-shadow:0 0 9px #9ee4a6}
+button:focus-visible,input:focus-visible{outline:3px solid #ffcf7b;outline-offset:3px}
+@media(max-width:550px){.header-actions{gap:6px}.live-count{font-size:9px}header button{padding:0 10px}}

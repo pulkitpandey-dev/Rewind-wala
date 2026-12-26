@@ -12,7 +12,25 @@ const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
 function App(){
  const [inside,enter]=useState(false),[playing,play]=useState(false),[title,name]=useState('Loading…')
  const [vol,volume]=useState(75),[time,tick]=useState(0),[duration,length]=useState(0),[error,warn]=useState('')
+ const [visitors,setVisitors]=useState(null)
  const audio=useRef(),yt=useRef(),dialog=useRef(),index=useRef(0)
+ useEffect(()=>{
+  const id=crypto.randomUUID()
+  let active=true
+  async function heartbeat(){
+   if(document.visibilityState!=='visible')return
+   try{
+    const result=await fetch('/api/presence',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})})
+    if(!result.ok)throw new Error('Presence unavailable')
+    const data=await result.json()
+    if(active)setVisitors(data.count)
+   }catch{if(active)setVisitors(null)}
+  }
+  heartbeat()
+  const timer=setInterval(heartbeat,20000)
+  document.addEventListener('visibilitychange',heartbeat)
+  return()=>{active=false;clearInterval(timer);document.removeEventListener('visibilitychange',heartbeat)}
+ },[])
  function demo(step){
   index.current=(index.current+step+3)%3
   const a=audio.current
@@ -59,7 +77,7 @@ function App(){
   return ()=>clearInterval(id)
  },[inside])
  return <main className={playing?'playing':''}>
-  <div className="scene"/><header><b><CassetteTape size={34}/> Rewind Wala</b><button onClick={()=>dialog.current.showModal()}><Info size={17}/> About</button></header>
+  <div className="scene"/><header><b><CassetteTape size={34}/> Rewind Wala</b><div className="header-actions">{visitors!==null&&<span className="live-count" aria-label={`${visitors} people listening now`}><span/> {visitors} listening now</span>}<button onClick={()=>dialog.current.showModal()}><Info size={17}/> About</button></div></header>
   <section>
   {inside&&list?<div className="tv"><div id="screen"/></div>:<>
    <small><i/> BOLLYWOOD • 2000 – 2010</small>
