@@ -77,7 +77,7 @@ function App(){
   return ()=>clearInterval(id)
  },[inside])
  return <main className={playing?'playing':''}>
-  <div className="scene"/><header><b><CassetteTape size={34}/> Rewind Wala</b><div className="header-actions">{visitors!==null&&<span className="live-count" aria-label={`${visitors} people listening now`}><span/> {visitors} listening now</span>}<button onClick={()=>dialog.current.showModal()}><Info size={17}/> About</button></div></header>
+  <div className="scene"/><header><b><CassetteTape size={34}/> Rewind Wala</b><div className="header-actions"><span className="live-count" aria-label={visitors===null?'Live listener count unavailable':`${visitors} people listening now`}><span/> {visitors===null?'—':visitors} listening now</span><button onClick={()=>dialog.current.showModal()}><Info size={17}/> About</button></div></header>
   <section>
   {inside&&list?<div className="tv"><div id="screen"/></div>:<>
    <small><i/> BOLLYWOOD • 2000 – 2010</small>
