@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+body{color:#ffedcd;font:500 16px 'DM Sans',sans-serif}
+main{min-height:100svh;position:relative;isolation:isolate;display:flex;flex-direction:column;padding:0 5vw;background:#031819}
+.scene{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#00151666,transparent 60%),url(/shop.webp) center/100% 100%}
+.scene:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 11% 16% at 65% 19%,#ffaf3738,transparent);animation:light 4s infinite alternate}
+@keyframes light{to{opacity:.2}}
+header,b,button,footer,small,article div{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;height:110px}
+b{font:22px Shrikhand}
+b svg,small svg,dialog>svg{color:#ff834c}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:none;justify-content:center;min-height:44px;min-width:44px;transition:.2s}
+button:hover{transform:translateY(-2px);color:white}
+header button{border:1px solid #fff5;border-radius:32px;padding:0 20px;background:#07171988;backdrop-filter:blur(12px);font-size:14px}
+section{margin:auto 0 auto 2vw;padding:32px 0;width:34vw}
+small,article div{font:500 12px 'IBM Plex Mono',monospace}
+small{letter-spacing:2px;color:#ffc271}
+i{width:36px;height:2px;background:#ff864a}
+h1{font:normal min(8.9vw,16vh)/.83 Shrikhand;margin: .33em 0 .24em;letter-spacing:-.046em;transform:rotate(-5deg);transform-origin:left;text-shadow:0 .035em #783625,0 .065em #361b14}
+em{color:#ff753f;font-style:normal}
+p{font-size:clamp(16px,1.5vw,24px);margin:0 0 32px}
+.start,.round{background:#ff8149;color:#161d18;font-weight:bold;border-radius:60px}
+.start{height:58px;padding:0 31px;box-shadow:0 4px #ab4426}
+.start:hover,.round:hover{background:#ffa36a;color:#121a16}
+footer{height:90px;font-size:14px;color:#ecdec6cc}
+article{width:min(100%,410px);padding:18px 20px;background:#031616ed;border:1px solid #ffe3ac52;border-radius:19px}
+article div{gap:6px}
+article div:last-child{margin-top:12px}
+input{width:100%;min-width:0;accent-color:#ff834c;cursor:pointer}
+input:last-child{width:24%}
+.mute{margin-left:auto}
+.round{width:48px;height:48px}
+h2{font-size:22px;margin:8px 0;overflow-wrap:anywhere}
+.tv{height:clamp(202px,26vw,320px);margin-bottom:14px}
+dialog{background:#092528;color:inherit;padding:32px;border:1px solid #ffdaaa88;border-radius:20px;width:min(90%,440px);line-height:1.6}
+dialog button{float:right}
+dialog p{margin:18px 0 0;font-size:16px;color:#ffc271}
+dialog::backdrop{background:#0009}
+@media(max-aspect-ratio:3/2){.scene{background-size:cover;background-position:58% center;background-image:linear-gradient(90deg,#021719ee,transparent 70%),url(/shop.webp)}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+main{padding:0 6vw}
+header{height:76px;text-shadow:0 2px 6px black}
+b{font-size:18px}
+.scene{height:57svh;background:linear-gradient(#031819aa,transparent 30%,transparent 70%,#031819),url(/shop.webp) 86% center/cover}
+section{margin:calc(46svh - 76px) auto auto;width:min(100%,440px);text-align:center;padding:0}
+small,.start,footer,article{justify-content:center;margin-inline:auto}
+h1{font-size:min(17vw,9svh);transform-origin:center;margin:.38em 0}
+p{margin-bottom:20px}
+footer{height:64px;font-size:12px}
+.start{height:51px}
+article{padding:13px}
+article small{font-size:10px}
+article button{padding:0}
+}
+@media(prefers-reduced-motion:reduce){.scene:after{animation:none}}
