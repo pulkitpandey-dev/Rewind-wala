@@ -85,15 +85,13 @@ function App(){
    <p>Play karo, 2000s mein kho jao.</p>
   </>}
   {!inside?<button className="start" onClick={()=>{enter(true);if(!list)demo(0)}}><Play fill="currentColor" size={19}/> Enter the store</button>:
-  <article>
-   <small><CassetteTape/> {list?'NOW PLAYING':'INSTRUMENTAL DEMO'}</small>
-   <h2 aria-live="polite">{error||title}</h2>
-   <div>{clock(time)}<input aria-label="Seek" type="range" value={time} max={duration} step=".1" onChange={e=>{const t=+e.target.value;tick(t);if(list)yt.current?.seekTo?.(t,true);else audio.current.currentTime=t}}/>{clock(duration)}</div>
-   <div><button aria-label="Previous" onClick={()=>move(-1)}><SkipBack/></button>
-   <button className="round" aria-label={playing?'Pause':'Play'} onClick={()=>playing?(list?yt.current.pauseVideo():audio.current.pause()):resume()}>{playing?<Pause/>:<Play/>}</button>
-   <button aria-label="Next" onClick={()=>move(1)}><SkipForward/></button>
-   <button className="mute" aria-label={vol?'Mute':'Unmute'} onClick={()=>adjust(vol?0:75)}>{vol?<Volume2/>:<VolumeX/>}</button>
-   <input aria-label="Volume" type="range" value={vol} onChange={e=>adjust(+e.target.value)}/></div>
+  <article className="deck" aria-label="Music player">
+   <div className="deck-top"><span>REWIND WALA</span><span className="deck-led"/><span>SIDE A · 2005</span></div>
+   <div className="cassette-window" aria-hidden="true"><div className={`spool ${playing?'spinning':''}`}><i/><i/><i/></div><div className="cassette-label"><span>{list?'THE MILLENNIUM MIX':'ORIGINAL DEMO TAPE'}</span><strong>GOOD TIMES / VOL. 01</strong></div><div className={`spool ${playing?'spinning':''}`}><i/><i/><i/></div></div>
+   <div className="deck-track"><div><small>{list?'NOW PLAYING':'INSTRUMENTAL DEMO'}</small><h2 aria-live="polite">{error||title}</h2></div><span className="track-number">{list?'THE MIXTAPE':`TRACK 0${index.current+1} / 03`}</span></div>
+   <div className="deck-progress"><span>{clock(time)}</span><input aria-label="Seek" type="range" value={time} max={duration||1} step=".1" style={{'--progress':`${duration?time/duration*100:0}%`}} onChange={e=>{const t=+e.target.value;tick(t);if(list)yt.current?.seekTo?.(t,true);else audio.current.currentTime=t}}/><span>{clock(duration)}</span></div>
+   <div className="deck-controls"><div className="transport"><button aria-label="Previous" onClick={()=>move(-1)}><SkipBack/></button><button className="round" aria-label={playing?'Pause':'Play'} onClick={()=>playing?(list?yt.current.pauseVideo():audio.current.pause()):resume()}>{playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}</button><button aria-label="Next" onClick={()=>move(1)}><SkipForward/></button></div><div className="deck-volume"><button aria-label={vol?'Mute':'Unmute'} onClick={()=>adjust(vol?0:75)}>{vol?<Volume2/>:<VolumeX/>}</button><input aria-label="Volume" type="range" value={vol} onChange={e=>adjust(+e.target.value)} style={{'--progress':`${vol}%`}}/></div></div>
+   <div className="deck-bottom"><span>STEREO · AUTO REVERSE</span><span>✳</span><span>PLAY IT AGAIN</span></div>
   </article>}
   </section>
   <footer><Headphones size={17}/> Best enjoyed with headphones</footer>
