@@ -76,10 +76,10 @@ function App(){
   const id=setInterval(()=>{tick(yt.current?.getCurrentTime?.()||0);length(yt.current?.getDuration?.()||0)},500)
   return ()=>clearInterval(id)
  },[inside])
- return <main className={playing?'playing':''}>
+ return <main className={`${playing?'playing':''} ${inside?'entered':''}`}>
   <div className="scene"/><header><b><CassetteTape size={34}/> Rewind Wala</b><div className="header-actions"><span className="live-count" aria-label={visitors===null?'Live listener count unavailable':`${visitors} people listening now`}><span/> {visitors===null?'—':visitors} listening now</span><button onClick={()=>dialog.current.showModal()}><Info size={17}/> About</button></div></header>
   <section>
-  {inside&&list?<div className="tv"><div id="screen"/></div>:<>
+  {inside&&list?<div className="tv"><div id="screen"/></div>:!inside&&<>
    <small><i/> BOLLYWOOD • 2000 – 2010</small>
    <h1>Rewind<br/><em>Wala</em></h1>
    <p>Play karo, 2000s mein kho jao.</p>
